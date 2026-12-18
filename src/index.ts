@@ -33,7 +33,7 @@ client.on(Events.MessageCreate, async (message) => {
             await logChannel.send(`Can't ban ${target.user.tag} — owner or role too high.`);
             return;
         }
-        await target.ban({ reason: 'spam', deleteMessageSeconds: 3600 });
+        await target.ban({ reason: `Posted in honeypot channel (channel ID ${message.channelId}, message ID ${message.id})`, deleteMessageSeconds: 3600 });
     } catch (e) {
         console.error("Failed to handle message / ban user:", e);
         try {
